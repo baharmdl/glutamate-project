@@ -5,7 +5,7 @@
 library(lmerTest)
 library(emmeans)
 
-dat <- read.csv("../step1 v3/step1_input.csv")
+dat <- read.csv("../step1/step1_input.csv")
 
 # One row per subject x session x region; keep rows with both MSL and MEC
 p <- reshape(dat[, c("subject", "session", "region", "condition", "glutamate")],

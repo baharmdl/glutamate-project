@@ -4,7 +4,7 @@ Scientific question: after accounting for MEC, is the learning-related glutamate
 
 For each participant × session: `dSMA = log(SMA_MSL / SMA_MEC)`, `dPCC = log(PCC_MSL / PCC_MEC)`, `D = dSMA - dPCC`. Only complete blocks (all four values) are used; nothing is imputed.
 
-Run Steps 0 and 1 first, then the scripts below from the Step-2 folder, in this order. Step 2 reads the Step-1 input file (`../step1 v3/step1_input.csv` in the local folder layout; change this path if your Step-1 folder has another name).
+Run Step 1 first (`step1/step1_01_prepare_input.R` writes `step1/step1_input.csv`), then run the scripts below from the `step2/` folder, in this order. Step 2 reads `../step1/step1_input.csv`. dSMA, dPCC and D are kept at full precision; numbers are rounded only in the output tables.
 
 | Script | What it does | Output |
 |---|---|---|

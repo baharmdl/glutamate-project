@@ -1,7 +1,7 @@
 # Step 2 - 01: dSMA, dPCC and D for each complete subject x session block
 # Run from this folder: Session > Set Working Directory > To Source File Location
 
-dat <- read.csv("../step1 v3/step1_input.csv")
+dat <- read.csv("../step1/step1_input.csv")
 
 # One row per subject x session, one column per region_condition (e.g. SMA_MSL)
 dat$cell <- paste(dat$region, dat$condition, sep = "_")
@@ -16,9 +16,9 @@ cat("Incomplete blocks left out:\n")
 print(wide[!complete.cases(wide), ], row.names = FALSE)
 d <- wide[complete.cases(wide), ]
 
-d$dSMA <- round(log(d$SMA_MSL / d$SMA_MEC), 4)   # MSL vs MEC change in SMA
-d$dPCC <- round(log(d$PCC_MSL / d$PCC_MEC), 4)   # MSL vs MEC change in PCC
-d$D    <- round(log(d$SMA_MSL / d$SMA_MEC) - log(d$PCC_MSL / d$PCC_MEC), 4)
+d$dSMA <- log(d$SMA_MSL / d$SMA_MEC)   # MSL vs MEC change in SMA (full precision, no rounding)
+d$dPCC <- log(d$PCC_MSL / d$PCC_MEC)   # MSL vs MEC change in PCC
+d$D    <- d$dSMA - d$dPCC
 
 cat("\nComplete blocks:", nrow(d), "of 30\n")
 print(table(d$subject))
